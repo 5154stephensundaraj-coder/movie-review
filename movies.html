@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Gallery | MovieXReview (MXR)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='16' width='56' height='40' rx='6' fill='%23ff6b35'/%3E%3Crect x='4' y='16' width='56' height='14' rx='6' fill='%231a1a2e'/%3E%3Cpath d='M4 16 L24 30' stroke='%23ff6b35' stroke-width='3'/%3E%3Cpath d='M10 29 L26 16' stroke='%23ffd700' stroke-width='3'/%3E%3Ctext x='32' y='46' font-family='Arial' font-size='17' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EMXR%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+<!-- Cinematic Intro Splash -->
+  <div class="intro-overlay" id="introOverlay">
+    <div class="intro-beams">
+      <div class="intro-beam b1"></div>
+      <div class="intro-beam b2"></div>
+      <div class="intro-beam b3"></div>
+      <div class="intro-beam b4"></div>
+    </div>
+    <div class="intro-clapper">
+      <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true">
+        <rect x="4" y="16" width="56" height="40" rx="6" fill="#ff6b35"/>
+        <rect x="4" y="16" width="56" height="14" rx="6" fill="#1a1a2e"/>
+        <path d="M4 16 L24 30" stroke="#ff6b35" stroke-width="3"/>
+        <path d="M10 29 L26 16" stroke="#ffd700" stroke-width="3"/>
+        <text x="32" y="46" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#ffffff" text-anchor="middle">MXR</text>
+      </svg>
+    </div>
+    <div class="intro-logo"><span>M</span><span>X</span><span class="gold">R</span></div>
+<div class="intro-sub">MovieXReview</div>
+    <div class="intro-flash"></div>
+  </div>
+  <button class="intro-replay" id="introReplay" title="Replay intro">&#128253; Replay Intro</button>
+
+  <div class="cinema-bg">
+    <div class="reel reel-1"></div>
+    <div class="reel reel-2"></div>
+    <div class="reel reel-3"></div>
+    <div class="reel reel-4"></div>
+    <div class="reel reel-5"></div>
+    <div class="reel reel-6"></div>
+    <div class="clapper cl-1">&#127916;</div>
+    <div class="clapper cl-2">&#127916;</div>
+    <div class="clapper cl-3">&#127916;</div>
+    <div class="star st-1">&#9733;</div>
+    <div class="star st-2">&#9733;</div>
+    <div class="star st-3">&#9733;</div>
+    <div class="star st-4">&#9733;</div>
+    <div class="star st-5">&#9733;</div>
+    <div class="film-strip strip-1"></div>
+    <div class="film-strip strip-2"></div>
+  </div>
+
+  <nav class="navbar">
+    <div class="logo">MXR<span>Watch</span></div>
+    <div class="hamburger">&#9776;</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="movies.html" class="active">Movies</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="login.html">Login / Sign In</a></li>
+    </ul>
+</nav>
+
+  <div class="marquee">
+    <div class="marquee-track">&#127916; NOW SHOWING &bull; INCEPTION &bull; INTERSTELLAR &bull; PARASITE &bull; THE DARK KNIGHT &bull; THE MATRIX &bull; GLADIATOR &bull; AVATAR &bull; THE GODFATHER &bull; PULP FICTION &bull; FORREST GUMP &bull; MXR ORIGINALS</div>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">Movie Gallery</h2>
+    <div class="gallery-grid">
+<div class="gallery-item">
+        <div class="glow"></div>
+        <img src="https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg" alt="Inception" />
+        <div class="gallery-caption"><span class="gc-title">Inception &mdash; Dream Layers</span><span class="gc-desc">Dom Cobb steals secrets from dreams. Now he must plant one.</span></div>
+        <a href="reviews.html?movie=Inception" class="gallery-review-btn">Review</a>
+      </div>
+      <div class="gallery-item">
+        <div class="glow"></div>
+        <img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar" />
+        <div class="gallery-caption"><span class="gc-title">Interstellar &mdash; Beyond the Stars</span><span class="gc-desc">Explorers travel through a wormhole to find a new home for humanity.</span></div>
+        <a href="reviews.html?movie=Interstellar" class="gallery-review-btn">Review</a>
+      </div>
+      <div class="gallery-item">
+        <div class="glow"></div>
+        <img src="https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg" alt="Parasite" />
+        <div class="gallery-caption"><span class="gc-title">Parasite &mdash; Two Worlds</span><span class="gc-desc">A poor family schemes to work for a wealthy household, unraveling dark secrets.</span></div>
+        <a href="reviews.html?movie=Parasite" class="gallery-review-btn">Review</a>
+      </div>
+      <div class="gallery-item">
+        <div class="glow"></div>
+        <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="The Dark Knight" />
+        <div class="gallery-caption"><span class="gc-title">The Dark Knight &mdash; Gotham's Hero</span><span class="gc-desc">Batman faces the Joker, a criminal mastermind who plunges Gotham into anarchy.</span></div>
+        <a href="reviews.html?movie=The%20Dark%20Knight" class="gallery-review-btn">Review</a>
+      </div>
+      <div class="gallery-item">
+        <div class="glow"></div>
+        <img src="https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg" alt="The Matrix" />
+        <div class="gallery-caption"><span class="gc-title">The Matrix &mdash; Choose Red</span><span class="gc-desc">A hacker learns reality is a simulation and joins the fight to free humanity.</span></div>
+        <a href="reviews.html?movie=The%20Matrix" class="gallery-review-btn">Review</a>
+      </div>
+      <div class="gallery-item">
+        <div class="glow"></div>
+        <img src="https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg" alt="Gladiator" />
+        <div class="gallery-caption"><span class="gc-title">Gladiator &mdash; Are You Not Entertained</span><span class="gc-desc">A betrayed Roman general seeks revenge in the gladiator arena.</span></div>
+        <a href="reviews.html?movie=Gladiator" class="gallery-review-btn">Review</a>
+      </div>
+<div class="gallery-item">
+        <div class="glow"></div>
+        <img src="https://image.tmdb.org/t/p/w500/jRXYjXNq0Cs2TcJjLkki24MLp7u.jpg" alt="Avatar" />
+        <div class="gallery-caption"><span class="gc-title">Avatar &mdash; Pandora Awaits</span><span class="gc-desc">A paralyzed marine explores Pandora and joins the Na'vi to protect their world.</span></div>
+        <a href="reviews.html?movie=Avatar" class="gallery-review-btn">Review</a>
+      </div>
+      <div class="gallery-item">
+        <div class="glow"></div>
+        <img src="https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg" alt="The Godfather" />
+        <div class="gallery-caption"><span class="gc-title">The Godfather &mdash; Family Above All</span><span class="gc-desc">The aging patriarch of a crime dynasty transfers control to his reluctant son.</span></div>
+        <a href="reviews.html?movie=The%20Godfather" class="gallery-review-btn">Review</a>
+      </div>
+      <div class="gallery-item">
+        <div class="glow"></div>
+        <img src="https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg" alt="Pulp Fiction" />
+        <div class="gallery-caption"><span class="gc-title">Pulp Fiction &mdash; A Twist of Fate</span><span class="gc-desc">Intertwined tales of crime, redemption, and pop culture in Los Angeles.</span></div>
+        <a href="reviews.html?movie=Pulp%20Fiction" class="gallery-review-btn">Review</a>
+      </div>
+      <div class="gallery-item">
+        <div class="glow"></div>
+        <img src="https://image.tmdb.org/t/p/w500/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg" alt="Forrest Gump" />
+        <div class="gallery-caption"><span class="gc-title">Forrest Gump &mdash; Life is a Box of Chocolates</span><span class="gc-desc">A kind-hearted man inadvertently influences decades of American history.</span></div>
+        <a href="reviews.html?movie=Forrest%20Gump" class="gallery-review-btn">Review</a>
+      </div>
+      <div class="gallery-item">
+        <div class="glow"></div>
+        <img src="https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg" alt="Spirited Away" />
+        <div class="gallery-caption"><span class="gc-title">Spirited Away &mdash; Spirits &amp; Wonder</span><span class="gc-desc">A young girl enters a spirit world and must work to free her parents.</span></div>
+        <a href="reviews.html?movie=Spirited%20Away" class="gallery-review-btn">Review</a>
+      </div>
+      <div class="gallery-item">
+        <div class="glow"></div>
+        <img src="https://image.tmdb.org/t/p/w500/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg" alt="The Lion King" />
+        <div class="gallery-caption"><span class="gc-title">The Lion King &mdash; Remember Who You Are</span><span class="gc-desc">A young lion cub must reclaim his kingdom after his father's death.</span></div>
+        <a href="reviews.html?movie=The%20Lion%20King" class="gallery-review-btn">Review</a>
+      </div>
+      <div class="gallery-item">
+        <div class="glow"></div>
+        <img src="https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg" alt="Avengers: Endgame" />
+        <div class="gallery-caption"><span class="gc-title">Avengers: Endgame &mdash; A Final Stand</span><span class="gc-desc">The Avengers assemble for a final stand to undo Thanos's devastation.</span></div>
+        <a href="reviews.html?movie=Avengers%3A%20Endgame" class="gallery-review-btn">Review</a>
+      </div>
+<div class="gallery-item">
+        <div class="glow"></div>
+        <img src="https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg" alt="Oppenheimer" />
+        <div class="gallery-caption"><span class="gc-title">Oppenheimer &mdash; Now I Am Become Death</span><span class="gc-desc">The story of J. Robert Oppenheimer and the creation of the atomic bomb.</span></div>
+        <a href="reviews.html?movie=Oppenheimer" class="gallery-review-btn">Review</a>
+      </div>
+    </div>
+  </section>
+
+<footer>
+    <p>&copy; 2025 MovieXReview (MXR). All rights reserved.</p>
+  </footer>
+
+  <div class="film-grain"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>

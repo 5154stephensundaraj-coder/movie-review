@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reviews &amp; Ratings | MovieXReview (MXR)</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="cinema-bg">
+    <div class="reel reel-1"></div>
+    <div class="reel reel-2"></div>
+    <div class="reel reel-3"></div>
+    <div class="reel reel-4"></div>
+    <div class="reel reel-5"></div>
+    <div class="reel reel-6"></div>
+    <div class="clapper cl-1">&#127916;</div>
+    <div class="clapper cl-2">&#127916;</div>
+    <div class="clapper cl-3">&#127916;</div>
+    <div class="star st-1">&#9733;</div>
+    <div class="star st-2">&#9733;</div>
+    <div class="star st-3">&#9733;</div>
+    <div class="star st-4">&#9733;</div>
+    <div class="star st-5">&#9733;</div>
+    <div class="film-strip strip-1"></div>
+    <div class="film-strip strip-2"></div>
+  </div>
+
+  <nav class="navbar">
+    <div class="logo">MXR<span>Watch</span></div>
+    <div class="hamburger">&#9776;</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="movies.html">Movies</a></li>
+      <li><a href="reviews.html" class="active">Reviews</a></li>
+      <li><a href="login.html">Login / Sign In</a></li>
+    </ul>
+  </nav>
+
+  <div class="marquee">
+    <div class="marquee-track">&#127916; NOW SHOWING &bull; INCEPTION &bull; INTERSTELLAR &bull; PARASITE &bull; THE DARK KNIGHT &bull; THE GODFATHER &bull; AVENGERS ENDGAME &bull; OPPENHEIMER &bull; MXR ORIGINALS</div>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">Movie Reviews</h2>
+
+<div class="review-section">
+      <!-- Dynamic per-movie hero (populated by JS) -->
+      <div class="review-movie-hero" id="reviewMovieHero"></div>
+
+      <!-- Dynamic per-movie comment list (populated by JS) -->
+      <div class="comment-list" id="movieCommentList"></div>
+
+      <!-- Rating & Comment Box -->
+      <div class="comment-box">
+        <h3 style="margin-bottom: 1rem;">Rate &amp; Comment</h3>
+        <div class="comment-target" id="commentTarget" style="margin-bottom:1rem; color:var(--gold); font-weight:600;"></div>
+        <form class="comment-form">
+          <input type="text" name="name" placeholder="Your name" required />
+          <div class="rating-input">
+            <span class="star">&#9733;</span>
+            <span class="star">&#9733;</span>
+            <span class="star">&#9733;</span>
+            <span class="star">&#9733;</span>
+            <span class="star">&#9733;</span>
+            <input type="hidden" name="rating" value="0" />
+          </div>
+          <p class="rating-label" style="color: #9a9ab0;">Rating: 0/5</p>
+          <textarea name="comment" placeholder="Write your review or comment..." required></textarea>
+          <button type="submit" class="btn btn-primary">Post Review</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+<p>&copy; 2026 MovieXReview (MXR). All rights reserved.</p>
+  </footer>
+
+  <div class="film-grain"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>

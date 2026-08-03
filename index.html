@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MovieXReview (MXR) | Movie Review Website</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='16' width='56' height='40' rx='6' fill='%23ff6b35'/%3E%3Crect x='4' y='16' width='56' height='14' rx='6' fill='%231a1a2e'/%3E%3Cpath d='M4 16 L24 30' stroke='%23ff6b35' stroke-width='3'/%3E%3Cpath d='M10 29 L26 16' stroke='%23ffd700' stroke-width='3'/%3E%3Ctext x='32' y='46' font-family='Arial' font-size='17' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EMXR%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- Cinematic Intro Splash -->
+  <div class="intro-overlay" id="introOverlay">
+    <div class="intro-beams">
+      <div class="intro-beam b1"></div>
+      <div class="intro-beam b2"></div>
+      <div class="intro-beam b3"></div>
+      <div class="intro-beam b4"></div>
+    </div>
+    <div class="intro-clapper">
+      <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true">
+        <rect x="4" y="16" width="56" height="40" rx="6" fill="#ff6b35"/>
+        <rect x="4" y="16" width="56" height="14" rx="6" fill="#1a1a2e"/>
+        <path d="M4 16 L24 30" stroke="#ff6b35" stroke-width="3"/>
+        <path d="M10 29 L26 16" stroke="#ffd700" stroke-width="3"/>
+        <text x="32" y="46" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#ffffff" text-anchor="middle">MXR</text>
+      </svg>
+    </div>
+    <div class="intro-logo"><span>M</span><span>X</span><span class="gold">R</span></div>
+    <div class="intro-sub">MovieXReview</div>
+    <div class="intro-flash"></div>
+  </div>
+  <button class="intro-replay" id="introReplay" title="Replay intro">&#128253; Replay Intro</button>
+
+  <div class="cinema-bg">
+    <div class="reel reel-1"></div>
+    <div class="reel reel-2"></div>
+    <div class="reel reel-3"></div>
+    <div class="reel reel-4"></div>
+    <div class="reel reel-5"></div>
+    <div class="reel reel-6"></div>
+    <div class="clapper cl-1">&#127916;</div>
+    <div class="clapper cl-2">&#127916;</div>
+    <div class="clapper cl-3">&#127916;</div>
+    <div class="star st-1">&#9733;</div>
+    <div class="star st-2">&#9733;</div>
+    <div class="star st-3">&#9733;</div>
+    <div class="star st-4">&#9733;</div>
+    <div class="star st-5">&#9733;</div>
+    <div class="film-strip strip-1"></div>
+    <div class="film-strip strip-2"></div>
+  </div>
+
+  <nav class="navbar">
+    <div class="logo">MXR<span>[MovieXReview]</span></div>
+    <div class="hamburger">&#9776;</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="movies.html">Movies</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="login.html">Login / Sign In</a></li>
+    </ul>
+  </nav>
+
+  <div class="marquee">
+    <div class="marquee-track">&#127916; NOW SHOWING &bull; INCEPTION &bull; INTERSTELLAR &bull; PARASITE &bull; THE DARK KNIGHT &bull; THE GODFATHER &bull; AVENGERS ENDGAME &bull; OPPENHEIMER &bull; MXR ORIGINALS</div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-sweep"></div>
+    <h1 class="animate-glow-text">Discover Your Next Favorite Movie</h1>
+    <p>Read reviews, rate films, and share your opinions with passionate movie lovers around the world.</p>
+    <a href="movies.html" class="btn btn-primary animate-heartbeat">Explore Movies</a>
+    <a href="reviews.html" class="btn btn-outline">Read Reviews</a>
+  </header>
+
+  <section class="section">
+    <h2 class="section-title">Featured Movies</h2>
+    <div class="movie-grid">
+      <div class="movie-card">
+        <div class="movie-poster">
+<img src="https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg" alt="Inception" />
+          <div class="poster-overlay">
+            <a href="reviews.html?movie=Inception" class="btn btn-primary">Review</a>
+          </div>
+        </div>
+        <div class="movie-info">
+          <h3>Inception</h3>
+          <p class="movie-desc">A thief who steals corporate secrets through dream-sharing technology is given a chance to erase his past.</p>
+          <div class="movie-meta">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+            <span>2010</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <div class="movie-poster">
+<img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar" />
+          <div class="poster-overlay">
+            <a href="reviews.html?movie=Interstellar" class="btn btn-primary">Review</a>
+          </div>
+        </div>
+        <div class="movie-info">
+          <h3>Interstellar</h3>
+          <p class="movie-desc">Explorers travel through a wormhole in search of a new home for humanity.</p>
+          <div class="movie-meta">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span>2014</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <div class="movie-poster">
+<img src="https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg" alt="Parasite" />
+          <div class="poster-overlay">
+            <a href="reviews.html?movie=Parasite" class="btn btn-primary">Review</a>
+          </div>
+        </div>
+        <div class="movie-info">
+          <h3>Parasite</h3>
+          <p class="movie-desc">A poor family schemes to become employed by a wealthy household, unraveling dark secrets.</p>
+          <div class="movie-meta">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span>2019</span>
+          </div>
+        </div>
+</div>
+
+      <div class="movie-card">
+        <div class="movie-poster">
+          <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="The Dark Knight" />
+          <div class="poster-overlay">
+            <a href="reviews.html?movie=The%20Dark%20Knight" class="btn btn-primary">Review</a>
+          </div>
+        </div>
+        <div class="movie-info">
+          <h3>The Dark Knight</h3>
+          <p class="movie-desc">Batman faces the Joker, a criminal mastermind who plunges Gotham into anarchy.</p>
+          <div class="movie-meta">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span>2008</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <div class="movie-poster">
+          <img src="https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg" alt="The Godfather" />
+          <div class="poster-overlay">
+            <a href="reviews.html?movie=The%20Godfather" class="btn btn-primary">Review</a>
+          </div>
+        </div>
+        <div class="movie-info">
+          <h3>The Godfather</h3>
+          <p class="movie-desc">The aging patriarch of an organized crime dynasty transfers control to his reluctant son.</p>
+          <div class="movie-meta">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span>1972</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <div class="movie-poster">
+          <img src="https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg" alt="Avengers: Endgame" />
+          <div class="poster-overlay">
+            <a href="reviews.html?movie=Avengers%3A%20Endgame" class="btn btn-primary">Review</a>
+          </div>
+        </div>
+        <div class="movie-info">
+          <h3>Avengers: Endgame</h3>
+          <p class="movie-desc">The Avengers assemble for a final stand to undo the devastation of Thanos.</p>
+          <div class="movie-meta">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+            <span>2019</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <div class="movie-poster">
+          <img src="https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg" alt="Oppenheimer" />
+          <div class="poster-overlay">
+            <a href="reviews.html?movie=Oppenheimer" class="btn btn-primary">Review</a>
+          </div>
+        </div>
+        <div class="movie-info">
+          <h3>Oppenheimer</h3>
+          <p class="movie-desc">The story of J. Robert Oppenheimer and the creation of the atomic bomb.</p>
+          <div class="movie-meta">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span>2023</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 MovieXReview (MXR). All rights reserved.</p>
+  </footer>
+
+  <div class="film-grain"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>

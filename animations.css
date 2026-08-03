@@ -1,0 +1,494 @@
+/* ============================================================
+   MovieXReview (MXR) | Animations Stylesheet
+   All @keyframes and animation utility classes live here.
+   ============================================================ */
+
+/* ================= Performance Optimization ================= */
+/* Use GPU acceleration for buttery-smooth animations (no lag) */
+.cinema-bg,
+.cinema-bg .reel,
+.cinema-bg .reel::after,
+.cinema-bg .film-strip,
+.cinema-bg .clapper,
+.cinema-bg .star,
+.marquee-track,
+.hero-sweep,
+.film-grain {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+/* Limit heavy blur to fewer elements to avoid layout thrash */
+.glow {
+  transform: translateZ(0);
+}
+
+/* ================= Base Keyframes ================= */
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-15px); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.05); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50%      { transform: scale(1.15); opacity: 0.9; }
+}
+
+/* ================= Cinema / MXR live animations ================= */
+
+/* Rotating film reel core */
+@keyframes reelSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Floating & spinning reel through the background */
+@keyframes floatReel {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.15; }
+  25%  { transform: translateY(-35px) translateX(25px) rotate(90deg); opacity: 0.35; }
+  50%  { transform: translateY(-70px) translateX(-10px) rotate(180deg); opacity: 0.15; }
+  75%  { transform: translateY(-35px) translateX(-35px) rotate(270deg); opacity: 0.35; }
+  100% { transform: translateY(0) translateX(0) rotate(360deg); opacity: 0.15; }
+}
+
+/* Moving film strip perforations */
+@keyframes filmStrip {
+  0%   { background-position: 0 0; }
+  100% { background-position: 240px 0; }
+}
+
+/* Cinematic film grain */
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -5%); }
+  20% { transform: translate(-10%, 5%); }
+  30% { transform: translate(5%, -10%); }
+  40% { transform: translate(-5%, 15%); }
+  50% { transform: translate(-10%, 5%); }
+  60% { transform: translate(15%, 0); }
+  70% { transform: translate(0, 10%); }
+  80% { transform: translate(-15%, 0); }
+  90% { transform: translate(10%, 5%); }
+}
+
+/* Glowing MXR headline text */
+@keyframes glowText {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(255, 107, 53, 0.6), 0 0 20px rgba(255, 107, 53, 0.35), 0 0 40px rgba(255, 215, 0, 0.25);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(255, 107, 53, 1), 0 0 45px rgba(255, 107, 53, 0.7), 0 0 85px rgba(255, 215, 0, 0.55);
+  }
+}
+
+/* Spotlight sweep across the hero */
+@keyframes lightSweep {
+  0%   { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(260%) skewX(-20deg); }
+}
+
+/* Bouncing clapperboard */
+@keyframes bounceMove {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-22px); }
+}
+
+/* Twinkling stars */
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50%      { opacity: 1; transform: scale(1.3); }
+}
+
+/* Red-carpet glow */
+@keyframes carpetGlow {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 1; }
+}
+
+/* Heartbeat for CTAs */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.12); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.12); }
+  70% { transform: scale(1); }
+}
+
+/* Scrolling marquee of movie titles */
+@keyframes marqueeScroll {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ================= Animated Utility Classes ================= */
+.animate-float       { animation: float 4s ease-in-out infinite; }
+.animate-pulse       { animation: pulse 2s ease-in-out infinite; }
+.animate-heartbeat   { animation: heartbeat 1.8s ease-in-out infinite; }
+.animate-glow-text   { animation: glowText 2.5s ease-in-out infinite; }
+.animate-reel-spin   { animation: reelSpin 8s linear infinite; }
+.animate-twinkle     { animation: starTwinkle 2.5s ease-in-out infinite; }
+
+/* Apply entrance animations to structured elements */
+.navbar             { animation: slideDown 0.8s ease; }
+.hero h1            { animation: fadeUp 1s ease; }
+.hero p             { animation: fadeUp 1.2s ease; }
+.movie-card,
+.review-card        { animation: fadeUp 0.8s ease both; }
+.auth-container,
+.gallery-item       { animation: fadeUp 0.8s ease; }
+.comment-item       { animation: fadeUp 0.5s ease; }
+.gallery-item .glow { animation: glowPulse 3s ease-in-out infinite; }
+
+/* Stagger helper */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* ================= Live Cinematic Background ================= */
+.cinema-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Film reel rings */
+.cinema-bg .reel {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 4px dashed rgba(255, 107, 53, 0.35);
+  box-shadow: 0 0 30px rgba(255, 107, 53, 0.25);
+  animation: floatReel 16s ease-in-out infinite;
+}
+.cinema-bg .reel::after {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  border: 3px dashed rgba(255, 215, 0, 0.4);
+  animation: reelSpin 6s linear infinite;
+}
+.cinema-bg .reel.reel-1 { top: 10%; left: 3%;  animation-delay: 0s; }
+.cinema-bg .reel.reel-2 { top: 55%; left: 85%; animation-delay: 3s; transform: scale(1.4); }
+.cinema-bg .reel.reel-3 { top: 75%; left: 12%; animation-delay: 6s; transform: scale(0.8); }
+.cinema-bg .reel.reel-4 { top: 18%; left: 70%; animation-delay: 9s; transform: scale(1.1); }
+.cinema-bg .reel.reel-5 { top: 40%; left: 45%; animation-delay: 12s; transform: scale(0.6); }
+.cinema-bg .reel.reel-6 { top: 88%; left: 92%; animation-delay: 2s; transform: scale(0.9); }
+
+/* Moving film strips */
+.cinema-bg .film-strip {
+  position: absolute;
+  width: 260px;
+  height: 22px;
+  opacity: 0.3;
+  border-radius: 3px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.25) 0 18px,
+    rgba(0, 0, 0, 0.45) 18px 32px
+  );
+  animation: filmStrip 3s linear infinite;
+}
+.cinema-bg .film-strip.strip-1 { top: 30%; left: 55%; transform: rotate(-15deg); }
+.cinema-bg .film-strip.strip-2 { top: 65%; left: 40%; transform: rotate(10deg); animation-duration: 4s; }
+
+/* Clapperboard / camera emojis */
+.cinema-bg .clapper {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.12;
+  animation: bounceMove 5s ease-in-out infinite;
+}
+.cinema-bg .clapper.cl-1 { top: 38%; left: 5%;  font-size: 2.6rem; }
+.cinema-bg .clapper.cl-2 { top: 12%; left: 42%; font-size: 3.2rem; animation-delay: 1.5s; }
+.cinema-bg .clapper.cl-3 { top: 82%; left: 76%; font-size: 2.8rem; animation-delay: 3s; }
+
+/* Twinkling stars */
+.cinema-bg .star {
+  position: absolute;
+  color: var(--gold, #ffd700);
+  font-size: 1.2rem;
+  animation: starTwinkle 3s ease-in-out infinite;
+}
+.cinema-bg .star.st-1 { top: 18%; left: 20%; }
+.cinema-bg .star.st-2 { top: 48%; left: 92%; animation-delay: 1s; }
+.cinema-bg .star.st-3 { top: 85%; left: 55%; animation-delay: 2s; }
+.cinema-bg .star.st-4 { top: 5%;  left: 88%; animation-delay: 0.5s; }
+.cinema-bg .star.st-5 { top: 60%; left: 2%;  animation-delay: 1.5s; }
+
+/* Film grain overlay across the whole page */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Static grain to avoid expensive per-frame SVG turbulence redraw (no lag) */
+  animation: none;
+}
+
+/* Spotlight sweep inside hero */
+.hero-sweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+  animation: lightSweep 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Scrolling "Now Showing" marquee */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.65rem 0;
+  background: linear-gradient(90deg, var(--dark-2, #1a1a2e), rgba(255, 107, 53, 0.12), var(--dark-2, #1a1a2e));
+  border-top: 1px solid rgba(255, 107, 53, 0.25);
+  border-bottom: 1px solid rgba(255, 107, 53, 0.25);
+}
+.marquee-track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marqueeScroll 30s linear infinite;
+  color: var(--gold, #ffd700);
+  font-weight: 600;
+  letter-spacing: 3px;
+  font-size: 0.85rem;
+}
+
+/* Glowing pulse for CTA buttons */
+.btn .dust-pulse { animation: glowPulse 2.5s ease-in-out infinite; }
+
+/* ============================================================
+   Cinematic Intro Splash (MXR Entry Theme)
+   ============================================================ */
+
+/* Clapper "slap" top-bar */
+@keyframes introSlap {
+  0%   { transform: translateY(-120px) rotate(-8deg); opacity: 0; }
+  60%  { transform: translateY(0) rotate(0deg); opacity: 1; }
+  80%  { transform: translateY(-8px) rotate(0deg); }
+  100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+}
+
+/* Spotlight beams opening */
+@keyframes introBeam {
+  0%   { transform: scaleY(0); opacity: 0; }
+  35%  { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0.9; }
+}
+
+/* Staggered letter reveal for the logo */
+@keyframes introLetter {
+  0%   { transform: translateY(60px) scale(0.4); opacity: 0; filter: blur(8px); }
+  60%  { transform: translateY(-8px) scale(1.1); opacity: 1; filter: blur(0); }
+  100% { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
+}
+
+/* Title glow + zoom */
+@keyframes introTitle {
+  0%   { transform: scale(0.6); opacity: 0; letter-spacing: 20px; }
+  50%  { transform: scale(1.05); opacity: 1; letter-spacing: 6px; }
+  100% { transform: scale(1); opacity: 1; letter-spacing: 6px; }
+}
+
+/* Camera flash burst */
+@keyframes introFlash {
+  0%   { opacity: 0; }
+  10%  { opacity: 0.9; }
+  20%  { opacity: 0; }
+  30%  { opacity: 0.6; }
+  42%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* Fade/slide out the whole intro */
+@keyframes introOut {
+  0%   { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.15); visibility: hidden; }
+}
+
+/* Bouncing "Enter" prompt */
+@keyframes introPulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50%      { transform: scale(1.15); opacity: 1; }
+}
+
+/* ================= Intro Splash Styles ================= */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: radial-gradient(circle at 50% 40%, #1a1a2e 0%, #0f0f1a 70%);
+  overflow: hidden;
+  cursor: pointer;
+}
+.intro-overlay.hide {
+  animation: introOut 0.8s ease forwards;
+  pointer-events: none;
+}
+
+/* Spotlight beams behind the logo */
+.intro-beams {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.intro-beam {
+  position: absolute;
+  bottom: -20%;
+  width: 200px;
+  height: 140%;
+  background: linear-gradient(to top, rgba(255, 107, 53, 0.35), transparent 70%);
+  transform-origin: bottom;
+  filter: blur(6px);
+  animation: introBeam 1.4s ease forwards;
+}
+.intro-beam.b1 { left: 12%;  transform: rotate(18deg);  animation-delay: 0.2s; }
+.intro-beam.b2 { left: 38%;  transform: rotate(6deg);   animation-delay: 0.35s; }
+.intro-beam.b3 { left: 55%;  transform: rotate(-6deg);  animation-delay: 0.5s; }
+.intro-beam.b4 { left: 78%;  transform: rotate(-18deg); animation-delay: 0.65s; }
+
+/* Clapperboard top bar */
+.intro-clapper {
+  position: relative;
+  font-size: 3.4rem;
+  animation: introSlap 1s ease forwards;
+  filter: drop-shadow(0 0 20px rgba(255, 107, 53, 0.6));
+}
+
+/* MXR logo letters */
+.intro-logo {
+  display: flex;
+  gap: 0.15rem;
+  font-size: 4.2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.intro-logo span {
+  display: inline-block;
+  color: var(--primary);
+  text-shadow: 0 0 25px rgba(255, 107, 53, 0.7);
+  animation: introLetter 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.intro-logo span.gold { color: var(--gold); text-shadow: 0 0 25px rgba(255, 215, 0, 0.7); }
+
+/* Subtitle */
+.intro-sub {
+  font-size: 1.1rem;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: var(--muted);
+  animation: introTitle 1.2s ease both;
+}
+
+/* Camera flash overlay */
+.intro-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  animation: introFlash 1.6s ease forwards;
+}
+
+/* Replay intro link */
+.intro-replay {
+  position: fixed;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  z-index: 10001;
+  background: rgba(255, 107, 53, 0.15);
+  border: 1px solid rgba(255, 107, 53, 0.4);
+  color: var(--gold);
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.intro-replay:hover {
+  background: rgba(255, 107, 53, 0.35);
+  transform: scale(1.05);
+}
+
+/* ============================================================
+   Per-Movie Review Header
+   ============================================================ */
+.review-movie-hero {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--primary);
+  animation: fadeUp 0.8s ease both;
+}
+.review-movie-hero img {
+  width: 130px;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+.review-movie-hero .rmh-info {
+  flex: 1;
+}
+.review-movie-hero h3 {
+  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+  color: var(--primary);
+}
+.review-movie-hero .rmh-tag {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+.review-movie-hero .rmh-stars {
+  color: var(--gold);
+  font-size: 1.2rem;
+}
+
+@media (max-width: 600px) {
+  .intro-logo { font-size: 2.6rem; }
+  .intro-sub  { letter-spacing: 4px; font-size: 0.85rem; }
+  .intro-clapper { font-size: 2.4rem; }
+  .review-movie-hero { flex-direction: column; text-align: center; }
+  .review-movie-hero img { width: 120px; height: 170px; }
+}
+
